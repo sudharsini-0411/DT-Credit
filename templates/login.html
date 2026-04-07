@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Login – CertVerify{% endblock %}
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-logo">🛡️</div>
+        <h2>Welcome Back</h2>
+        <p class="auth-sub">Login to your CertVerify account</p>
+
+        <form method="POST">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="btn-full">Login →</button>
+        </form>
+
+        <p class="auth-switch">Don't have an account? <a href="{{ url_for('auth.signup') }}">Sign Up</a></p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – CertVerify{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+    <div class="dashboard-header">
+        <div>
+            <h2>👋 Welcome, {{ user.name }}!</h2>
+            <p>Ready to verify your income and credit score certificates?</p>
+        </div>
+        <a href="{{ url_for('verify.step1') }}" class="btn-primary">+ Start Verification</a>
+    </div>
+
+    <div class="dash-cards">
+        <div class="dash-card">
+            <div class="dash-icon">📄</div>
+            <h3>Income Certificate</h3>
+            <p>Upload your income certificate document for verification</p>
+        </div>
+        <div class="dash-card">
+            <div class="dash-icon">📊</div>
+            <h3>Credit Score Certificate</h3>
+            <p>Upload your credit score certificate for comparison</p>
+        </div>
+        <div class="dash-card">
+            <div class="dash-icon">🔍</div>
+            <h3>Smart Comparison</h3>
+            <p>System compares both documents and checks for fraud</p>
+        </div>
+        <div class="dash-card">
+            <div class="dash-icon">✅</div>
+            <h3>Instant Result</h3>
+            <p>Get verified or flagged status with detailed report</p>
+        </div>
+    </div>
+
+    <div class="cta-box">
+        <h3>How It Works</h3>
+        <div class="steps">
+            <div class="step"><span class="step-num">1</span> Enter your income amount and upload income certificate</div>
+            <div class="step"><span class="step-num">2</span> Enter your credit score and upload credit score certificate</div>
+            <div class="step"><span class="step-num">3</span> Provide bank balance and profit details</div>
+            <div class="step"><span class="step-num">4</span> System compares and verifies — get instant result</div>
+        </div>
+        <a href="{{ url_for('verify.step1') }}" class="btn-primary" style="margin-top:20px;display:inline-block;">Start Now →</a>
+    </div>
+</div>
+{% endblock %}

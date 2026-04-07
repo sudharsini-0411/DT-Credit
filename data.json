@@ -1,0 +1,74 @@
+[
+  {
+    "id": "8f90b7d1",
+    "name": "nathiya",
+    "income": 780000.0,
+    "credit_score": 900,
+    "bank_balance": 45000.0,
+    "profit": 1000000.0,
+    "submitted_at": "2026-04-03 12:53",
+    "fraud_flags": [
+      "Bank balance too low compared to declared income"
+    ],
+    "status": "FRAUD DETECTED"
+  },
+  {
+    "id": "ddff7c05",
+    "user_email": "hello@gmail.com",
+    "user_name": "hello",
+    "income": 591000.0,
+    "credit_score": 750,
+    "bank_balance": 450000.0,
+    "profit": 53000.0,
+    "income_doc": "c9b5fed1bc4248bb9b2357b0a8d40603_Income_certificate_with_600000_details.png",
+    "credit_doc": "23e0ac3c86274a39abb226cc500b3f0c_Credit_score_certificate_for_6_lakh_income_1.png",
+    "match_status": "matched",
+    "match_message": "Credit score 750 perfectly matches income level \u20b9591,000",
+    "fraud_flags": [],
+    "status": "VERIFIED",
+    "submitted_at": "2026-04-03 13:28"
+  },
+  {
+    "id": "06a41699",
+    "user_email": "nathiya@gmail.com",
+    "user_name": "nathiya",
+    "income": 600000.0,
+    "credit_score": 750,
+    "bank_balance": 20000.0,
+    "profit": 20000.0,
+    "income_doc": "cbabeeb02d25454a932b96d7b9315a53_Income_certificate_with_600000_details.png",
+    "credit_doc": "fa49e02c85664f01b2678c5840840d9c_Credit_score_certificate_for_6_lakh_income_1.png",
+    "passbook_doc": "c40a55ce695f4ac1a3f5dfaff6a80381_close-up-bank-statement-passbook-F58B00.jpg",
+    "profit_doc": "f94cc93dffca4621a36159c4b56f3bd1_images_1.jpg",
+    "match_status": "matched",
+    "match_message": "Credit score 750 perfectly matches income level \u20b9600,000",
+    "fraud_flags": [
+      "Bank balance \u20b920,000 is too low compared to income \u20b9600,000"
+    ],
+    "status": "FRAUD DETECTED",
+    "submitted_at": "2026-04-03 15:34"
+  },
+  {
+    "id": "b15d6a58",
+    "user_email": "nathiya@gmail.com",
+    "user_name": "nathiya",
+    "income": 600001.0,
+    "bank_balance": 20000.0,
+    "profit": 20000.0,
+    "income_doc": "d57ba20155de4c0f8a8f92f7a8e696b8_Income_certificate_with_600000_details_1.png",
+    "passbook_doc": "165aade996094e848b7ab72479df165c_close-up-bank-statement-passbook-F58B00.jpg",
+    "profit_doc": "a50143954fce472d81a8c495800fc2d1_images_1.jpg",
+    "credit_doc": "de293428fc624cca8d6058ffcf5d8bc8_Credit_score_certificate_for_6_lakh_income_1.png",
+    "cs_expected": 788,
+    "cs_low": 748,
+    "cs_high": 828,
+    "actual_score": 750,
+    "match_status": "matched",
+    "match_message": "Your credit score (750) perfectly matches the expected score (788) for income \u20b9600,001",
+    "fraud_flags": [
+      "Bank balance \u20b920,000 is too low compared to income \u20b9600,001"
+    ],
+    "status": "FRAUD DETECTED",
+    "submitted_at": "2026-04-03 20:24"
+  }
+]

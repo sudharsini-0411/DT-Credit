@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}Step 3 – Credit Score Certificate{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+    <div class="page-header">
+        <h2>📊 Step 3 — Credit Score Certificate</h2>
+        <p>Enter your actual credit score and upload your certificate to compare</p>
+    </div>
+
+    <div class="progress-steps">
+        <div class="prog-step done"><div class="prog-circle">✓</div><span>Income Details</span></div>
+        <div class="prog-line active-line"></div>
+        <div class="prog-step done"><div class="prog-circle">✓</div><span>Generated Score</span></div>
+        <div class="prog-line active-line"></div>
+        <div class="prog-step active"><div class="prog-circle">3</div><span>Credit Certificate</span></div>
+        <div class="prog-line"></div>
+        <div class="prog-step"><div class="prog-circle">4</div><span>Result</span></div>
+    </div>
+
+    <!-- Live Comparison Preview -->
+    <div class="live-compare-box">
+        <div class="lc-item">
+            <div class="lc-label">🤖 System Generated Score</div>
+            <div class="lc-score" style="color:{{ rating_color }}">{{ cs_expected }}</div>
+            <div class="lc-sub">Expected for ₹{{ "{:,.0f}".format(income) }}</div>
+            <div class="lc-range">Range: {{ cs_low }} – {{ cs_high }}</div>
+        </div>
+        <div class="lc-vs">
+            <div class="lc-vs-icon" id="lc-vs-icon">⚖️</div>
+            <div class="lc-vs-text" id="lc-vs-text">Enter your score</div>
+        </div>
+        <div class="lc-item">
+            <div class="lc-label">📋 Your Certificate Score</div>
+            <div class="lc-score" id="lc-actual-score" style="color:#bbb">—</div>
+            <div class="lc-sub" id="lc-actual-sub">Not entered yet</div>
+            <div class="lc-range" id="lc-actual-rating" style="color:#bbb">—</div>
+        </div>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data" class="verify-form">
+        <div class="form-section">
+            <div class="section-title"><span class="section-num">📋</span><h3>Your Actual Credit Score Certificate</h3></div>
+
+            <div class="compare-hint">
+                <span>⬆️ System generated score: <strong>{{ cs_expected }}</strong> (acceptable range: {{ cs_low }} – {{ cs_high }})</span>
+                <span>Enter your actual credit score from your certificate below — we will compare both instantly</span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Your Actual Credit Score (from certificate)</label>
+                    <input type="number" name="credit_score" id="actual-score"
+                           placeholder="e.g. 750" required min="300" max="900"
+                           oninput="updateLiveCompare(this.value)">
+                    <small>Enter the exact score shown on your credit score certificate</small>
+                    <div class="diff-indicator" id="diff-indicator" style="display:none;"></div>
+                </div>
+                <div class="form-group">
+                    <label>Upload Credit Score Certificate</label>
+                    <div class="file-upload-box">
+                        <input type="file" name="credit_doc" id="credit_doc"
+                               accept=".pdf,.jpg,.jpeg,.png" required
+                               onchange="showFileName(this,'credit-label')">
+                        <label for="credit_doc" class="file-label" id="credit-label">
+                            <span class="upload-icon">📊</span>
+                            <span>Click to upload PDF / JPG / PNG</span>
+                        </label>
+                    </div>
+                    <small>Upload your official credit score certificate</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-submit">
+            <a href="{{ url_for('verify.step2') }}" class="btn-outline-dark">← Back to Step 2</a>
+            <button type="submit" class="btn-primary big">🔍 Compare & Get Result →</button>
+        </div>
+    </form>
+</div>
+
+<script>
+const EXPECTED = {{ cs_expected }};
+
+function showFileName(input, labelId) {
+    const label = document.getElementById(labelId);
+    if (input.files && input.files[0]) {
+        label.innerHTML = `<span class="upload-icon">✅</span><span>${input.files[0].name}</span>`;
+        label.classList.add("file-selected");
+    }
+}
+
+function getColor(s) {
+    if (s >= 800) return "#2e7d32";
+    if (s >= 740) return "#388e3c";
+    if (s >= 670) return "#f57f17";
+    if (s >= 580) return "#e65100";
+    return "#c62828";
+}
+function getRating(s) {
+    if (s >= 800) return "Excellent";
+    if (s >= 740) return "Very Good";
+    if (s >= 670) return "Good";
+    if (s >= 580) return "Fair";
+    return "Poor";
+}
+
+function updateLiveCompare(val) {
+    const actual  = parseInt(val);
+    const scoreEl = document.getElementById('lc-actual-score');
+    const subEl   = document.getElementById('lc-actual-sub');
+    const rateEl  = document.getElementById('lc-actual-rating');
+    const vsIcon  = document.getElementById('lc-vs-icon');
+    const vsText  = document.getElementById('lc-vs-text');
+    const diffEl  = document.getElementById('diff-indicator');
+
+    if (!actual || actual < 300 || actual > 900) {
+        scoreEl.textContent = "—"; scoreEl.style.color = "#bbb";
+        subEl.textContent   = "Not entered yet";
+        rateEl.textContent  = "—"; rateEl.style.color = "#bbb";
+        vsIcon.textContent  = "⚖️";
+        vsText.textContent  = "Enter your score"; vsText.style.color = "#aaa";
+        diffEl.style.display = 'none';
+        return;
+    }
+
+    const diff    = actual - EXPECTED;
+    const absDiff = Math.abs(diff);
+    const color   = getColor(actual);
+
+    scoreEl.textContent = actual; scoreEl.style.color = color;
+    subEl.textContent   = "From your certificate";
+    rateEl.textContent  = getRating(actual); rateEl.style.color = color;
+
+    if (absDiff <= 40) {
+        vsIcon.textContent = "✅"; vsText.textContent = "Matched!"; vsText.style.color = "#2e7d32";
+        diffEl.style.color = "#2e7d32"; diffEl.style.background = "rgba(46,125,50,0.08)";
+        diffEl.textContent = `✅ Great match! Only ${absDiff} point${absDiff !== 1 ? 's' : ''} difference from expected (${EXPECTED})`;
+    } else if (diff < 0) {
+        vsIcon.textContent = "⬇️"; vsText.textContent = `${absDiff} pts low`; vsText.style.color = "#e65100";
+        diffEl.style.color = "#e65100"; diffEl.style.background = "rgba(230,81,0,0.08)";
+        diffEl.textContent = `⚠️ Your score is ${absDiff} points LOWER than expected (${EXPECTED}) — additional review may be needed`;
+    } else {
+        vsIcon.textContent = "⬆️"; vsText.textContent = `${absDiff} pts high`; vsText.style.color = "#c2185b";
+        diffEl.style.color = "#c2185b"; diffEl.style.background = "rgba(194,24,91,0.08)";
+        diffEl.textContent = `⚠️ Your score is ${absDiff} points HIGHER than expected (${EXPECTED}) — will be reviewed`;
+    }
+    diffEl.style.display = 'block';
+}
+</script>
+{% endblock %}

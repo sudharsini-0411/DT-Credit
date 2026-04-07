@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel – CertVerify{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+    <div class="page-header">
+        <h2>🔐 Admin Panel</h2>
+        <p>Monitor all verification submissions and fraud cases</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+        <div class="stat-box fraud-stat">
+            <h3>{{ fraud_cases|length }}</h3>
+            <p>🚨 Fraud Cases</p>
+        </div>
+        <div class="stat-box verified-stat">
+            <h3>{{ clean_cases|length }}</h3>
+            <p>✅ Verified Cases</p>
+        </div>
+        <div class="stat-box total-stat">
+            <h3>{{ (fraud_cases|length) + (clean_cases|length) }}</h3>
+            <p>📋 Total Submissions</p>
+        </div>
+    </div>
+
+    <!-- Fraud Cases -->
+    {% if fraud_cases %}
+    <div class="admin-section">
+        <h3 class="fraud-title">🚨 Fraud Detected Cases</h3>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Name</th><th>Income</th><th>Credit Score</th>
+                        <th>Bank Balance</th><th>Profit</th><th>Match</th><th>Fraud Reasons</th><th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in fraud_cases %}
+                    <tr class="fraud-row">
+                        <td>#{{ r.id }}</td>
+                        <td>{{ r.user_name }}</td>
+                        <td>₹{{ "{:,.0f}".format(r.income) }}</td>
+                        <td>{{ r.credit_score }}</td>
+                        <td>₹{{ "{:,.0f}".format(r.bank_balance) }}</td>
+                        <td>₹{{ "{:,.0f}".format(r.profit) }}</td>
+                        <td class="status-{{ r.match_status }}">
+                            {% if r.match_status == "matched" %}✅{% else %}⚠️{% endif %} {{ r.match_status|capitalize }}
+                        </td>
+                        <td>
+                            <ul class="flag-list">
+                                {% for flag in r.fraud_flags %}
+                                <li>{{ flag }}</li>
+                                {% endfor %}
+                            </ul>
+                        </td>
+                        <td>{{ r.submitted_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert-success">✅ No fraud cases detected</div>
+    {% endif %}
+
+    <!-- Verified Cases -->
+    {% if clean_cases %}
+    <div class="admin-section">
+        <h3 class="verified-title">✅ Verified Cases</h3>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Name</th><th>Income</th><th>Credit Score</th>
+                        <th>Bank Balance</th><th>Profit</th><th>Match</th><th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in clean_cases %}
+                    <tr>
+                        <td>#{{ r.id }}</td>
+                        <td>{{ r.user_name }}</td>
+                        <td>₹{{ "{:,.0f}".format(r.income) }}</td>
+                        <td>{{ r.credit_score }}</td>
+                        <td>₹{{ "{:,.0f}".format(r.bank_balance) }}</td>
+                        <td>₹{{ "{:,.0f}".format(r.profit) }}</td>
+                        <td class="status-matched">✅ {{ r.match_status|capitalize }}</td>
+                        <td>{{ r.submitted_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+    <form method="POST" action="/admin/clear" onsubmit="return confirm('Clear all records?')">
+        <button type="submit" class="btn-danger">🗑️ Clear All Records</button>
+    </form>
+</div>
+{% endblock %}

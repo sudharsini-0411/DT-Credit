@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block title %}Verification Result{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+
+    <div class="progress-steps">
+        <div class="prog-step done"><div class="prog-circle">✓</div><span>Income Details</span></div>
+        <div class="prog-line active-line"></div>
+        <div class="prog-step done"><div class="prog-circle">✓</div><span>Generated Score</span></div>
+        <div class="prog-line active-line"></div>
+        <div class="prog-step done"><div class="prog-circle">✓</div><span>Credit Certificate</span></div>
+        <div class="prog-line active-line"></div>
+        <div class="prog-step active"><div class="prog-circle">4</div><span>Result</span></div>
+    </div>
+
+    <!-- Final Status Banner -->
+    {% if fraud_flags %}
+    <div class="result-banner high">
+        <div class="banner-icon">🚨</div>
+        <div><h2>FRAUD DETECTED — Reported to Admin</h2><p>{{ match_message }}</p></div>
+    </div>
+    {% elif match_status == "matched" %}
+    <div class="result-banner matched">
+        <div class="banner-icon">✅</div>
+        <div><h2>Certificates Verified & Matched!</h2><p>{{ match_message }}</p></div>
+    </div>
+    {% else %}
+    <div class="result-banner low">
+        <div class="banner-icon">⚠️</div>
+        <div><h2>Mismatch Detected</h2><p>{{ match_message }}</p></div>
+    </div>
+    {% endif %}
+
+    <!-- Score Comparison Card -->
+    <div class="score-compare-card">
+        <h3>📊 Credit Score Comparison</h3>
+        <div class="score-compare-row">
+            <div class="score-compare-item">
+                <div class="sci-label">🤖 System Generated Score</div>
+                <div class="sci-score" style="color:#6a0dad">{{ record.cs_expected }}</div>
+                <div class="sci-sub">Expected for ₹{{ "{:,.0f}".format(record.income) }}</div>
+                <div class="sci-range">Range: {{ record.cs_low }} – {{ record.cs_high }}</div>
+            </div>
+            <div class="score-compare-vs">
+                {% set diff = record.actual_score - record.cs_expected %}
+                {% if diff | abs <= 40 %}
+                <div class="vs-circle matched-vs">✅<br><small>Matched</small></div>
+                {% elif diff < 0 %}
+                <div class="vs-circle low-vs">⬇️<br><small>{{ diff | abs }} pts low</small></div>
+                {% else %}
+                <div class="vs-circle high-vs">⬆️<br><small>{{ diff }} pts high</small></div>
+                {% endif %}
+            </div>
+            <div class="score-compare-item">
+                <div class="sci-label">📋 Your Actual Score</div>
+                <div class="sci-score" style="color:
+                    {% if record.actual_score >= 800 %}#2e7d32
+                    {% elif record.actual_score >= 670 %}#f57f17
+                    {% else %}#c62828{% endif %}">{{ record.actual_score }}</div>
+                <div class="sci-sub">From your certificate</div>
+                <div class="sci-range">
+                    {% if record.actual_score >= 800 %}Excellent
+                    {% elif record.actual_score >= 740 %}Very Good
+                    {% elif record.actual_score >= 670 %}Good
+                    {% elif record.actual_score >= 580 %}Fair
+                    {% else %}Poor{% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fraud Flags -->
+    {% if fraud_flags %}
+    <div class="fraud-banner">
+        <h3>🚨 Issues Found:</h3>
+        <ul>{% for flag in fraud_flags %}<li>⚠️ {{ flag }}</li>{% endfor %}</ul>
+    </div>
+    {% else %}
+    <div class="verified-banner">
+        <h3>✅ No Fraud Detected — All Documents Verified</h3>
+    </div>
+    {% endif %}
+
+    <!-- Credit Score Suggestions -->
+    {% if suggestions %}
+    <div class="suggestions-card">
+        <div class="suggestions-header">
+            <div class="suggestions-title">
+                <span class="suggestions-icon">💡</span>
+                <div>
+                    <h3>How to Improve Your Credit Score</h3>
+                    <p>Personalized tips based on your score of <strong>{{ record.actual_score }}</strong></p>
+                </div>
+            </div>
+            <div class="suggestions-score-badge" style="background:
+                {% if record.actual_score >= 800 %}linear-gradient(135deg,#2e7d32,#43a047)
+                {% elif record.actual_score >= 670 %}linear-gradient(135deg,#f57f17,#ffa000)
+                {% else %}linear-gradient(135deg,#c62828,#e53935){% endif %}">
+                {{ record.actual_score }}<br>
+                <small>{% if record.actual_score >= 800 %}Excellent
+                {% elif record.actual_score >= 740 %}Very Good
+                {% elif record.actual_score >= 670 %}Good
+                {% elif record.actual_score >= 580 %}Fair
+                {% else %}Poor{% endif %}</small>
+            </div>
+        </div>
+        <div class="suggestions-grid">
+            {% for tip in suggestions %}
+            <div class="suggestion-item">
+                <div class="suggestion-icon">{{ tip.icon }}</div>
+                <div class="suggestion-body">
+                    <div class="suggestion-title">{{ tip.title }}</div>
+                    <div class="suggestion-desc">{{ tip.desc }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="suggestions-footer">
+            📈 Following these tips consistently can improve your score by <strong>50–150 points</strong> within 6–12 months.
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Summary Table -->
+    <div class="result-card">
+        <h3>📋 Verification Summary</h3>
+        <table class="summary-table">
+            <tr><td>Reference ID</td><td><strong>#{{ record.id }}</strong></td></tr>
+            <tr><td>Name</td><td>{{ record.user_name }}</td></tr>
+            <tr><td>Annual Income</td><td>₹{{ "{:,.0f}".format(record.income) }}</td></tr>
+            <tr><td>System Generated Score</td><td><strong>{{ record.cs_expected }}</strong> (Range: {{ record.cs_low }}–{{ record.cs_high }})</td></tr>
+            <tr><td>Your Actual Credit Score</td><td><strong>{{ record.actual_score }}</strong></td></tr>
+            <tr><td>Score Difference</td>
+                <td class="status-{{ match_status }}">
+                    {% set d = record.actual_score - record.cs_expected %}
+                    {% if d == 0 %}Exact match{% elif d > 0 %}+{{ d }} points higher{% else %}{{ d }} points lower{% endif %}
+                </td>
+            </tr>
+            <tr><td>Bank Balance</td><td>₹{{ "{:,.0f}".format(record.bank_balance) }}</td></tr>
+            <tr><td>Annual Profit</td><td>₹{{ "{:,.0f}".format(record.profit) }}</td></tr>
+            <tr><td>Income Certificate</td><td>📄 {{ record.income_doc }}</td></tr>
+            <tr><td>Credit Certificate</td><td>📊 {{ record.credit_doc }}</td></tr>
+            <tr><td>Bank Passbook</td><td>🏦 {{ record.passbook_doc }}</td></tr>
+            <tr><td>Profit Document</td><td>📈 {{ record.profit_doc }}</td></tr>
+            <tr><td>Match Status</td>
+                <td class="status-{{ match_status }}">
+                    {% if match_status == "matched" %}✅ Matched
+                    {% elif match_status == "low" %}⚠️ Score Too Low
+                    {% else %}⚠️ Score Too High{% endif %}
+                </td>
+            </tr>
+            <tr><td>Final Status</td>
+                <td class="{{ 'status-fraud' if fraud_flags else 'status-verified' }}">
+                    <strong>{{ record.status }}</strong>
+                </td>
+            </tr>
+            <tr><td>Submitted At</td><td>{{ record.submitted_at }}</td></tr>
+        </table>
+    </div>
+
+    <div class="result-actions">
+        <a href="{{ url_for('verify.step1') }}" class="btn-primary">+ Verify Another</a>
+        <a href="{{ url_for('main.dashboard') }}" class="btn-outline-dark">← Dashboard</a>
+    </div>
+</div>
+{% endblock %}

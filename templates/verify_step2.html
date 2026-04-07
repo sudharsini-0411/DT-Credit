@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Step 2 – Generated Credit Score{% endblock %}
+{% block content %}
+<div class="page-wrapper">
+    <div class="page-header">
+        <h2>🤖 Step 2 — Generated Credit Score</h2>
+        <p>Based on your income, here is your expected credit score</p>
+    </div>
+
+    <div class="progress-steps">
+        <div class="prog-step done"><div class="prog-circle">✓</div><span>Income Details</span></div>
+        <div class="prog-line active-line"></div>
+        <div class="prog-step active"><div class="prog-circle">2</div><span>Generated Score</span></div>
+        <div class="prog-line"></div>
+        <div class="prog-step"><div class="prog-circle">3</div><span>Credit Certificate</span></div>
+        <div class="prog-line"></div>
+        <div class="prog-step"><div class="prog-circle">4</div><span>Result</span></div>
+    </div>
+
+    <!-- Generated Score Card -->
+    <div class="generated-score-card">
+        <div class="gs-left">
+            <div class="gs-label">🤖 System Generated Credit Score</div>
+            <div class="gs-subtitle">Based on your declared income of <strong>₹{{ "{:,.0f}".format(income) }}</strong></div>
+            <div class="gs-score-wrap">
+                <div class="gs-score" style="color:{{ rating_color }}">{{ cs_expected }}</div>
+                <div class="gs-rating" style="color:{{ rating_color }}">{{ rating }}</div>
+            </div>
+            <div class="gs-range">Acceptable Range: <strong>{{ cs_low }} – {{ cs_high }}</strong></div>
+            <div class="gs-info-box">
+                <p>📌 This score was <strong>auto-generated</strong> by our system based on your income level.</p>
+                <p>In <strong>Step 3</strong>, you will upload your actual credit score certificate and we will compare it against this generated score.</p>
+            </div>
+        </div>
+        <div class="gs-right">
+            <svg viewBox="0 0 200 115" class="gs-gauge-svg">
+                <path d="M 15 105 A 85 85 0 0 1 185 105" fill="none" stroke="#f0e8ff" stroke-width="14" stroke-linecap="round"/>
+                {% set pct = ((cs_expected - 300) / 600) | float %}
+                {% set dash = (pct * 267) | round %}
+                <path d="M 15 105 A 85 85 0 0 1 185 105" fill="none" stroke="{{ rating_color }}"
+                      stroke-width="14" stroke-linecap="round"
+                      stroke-dasharray="{{ dash }} 267"/>
+                <text x="100" y="90"  text-anchor="middle" font-size="32" font-weight="900" fill="{{ rating_color }}">{{ cs_expected }}</text>
+                <text x="100" y="108" text-anchor="middle" font-size="11" fill="#aaa">out of 900</text>
+                <text x="18"  y="118" text-anchor="middle" font-size="10" fill="#bbb">300</text>
+                <text x="182" y="118" text-anchor="middle" font-size="10" fill="#bbb">900</text>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Score Scale -->
+    <div class="score-scale-bar">
+        <div class="scale-item {% if cs_expected < 580 %}scale-active{% endif %}">
+            <div class="scale-color" style="background:#c62828"></div><span>Poor<br>300–579</span>
+        </div>
+        <div class="scale-item {% if 580 <= cs_expected < 670 %}scale-active{% endif %}">
+            <div class="scale-color" style="background:#e65100"></div><span>Fair<br>580–669</span>
+        </div>
+        <div class="scale-item {% if 670 <= cs_expected < 740 %}scale-active{% endif %}">
+            <div class="scale-color" style="background:#f57f17"></div><span>Good<br>670–739</span>
+        </div>
+        <div class="scale-item {% if 740 <= cs_expected < 800 %}scale-active{% endif %}">
+            <div class="scale-color" style="background:#388e3c"></div><span>Very Good<br>740–799</span>
+        </div>
+        <div class="scale-item {% if cs_expected >= 800 %}scale-active{% endif %}">
+            <div class="scale-color" style="background:#2e7d32"></div><span>Excellent<br>800–900</span>
+        </div>
+    </div>
+
+    <div class="form-submit" style="padding:10px 0 30px;">
+        <a href="{{ url_for('verify.step1') }}" class="btn-outline-dark">← Back to Step 1</a>
+        <a href="{{ url_for('verify.step3') }}" class="btn-primary big">Upload Credit Certificate → Step 3</a>
+    </div>
+</div>
+{% endblock %}

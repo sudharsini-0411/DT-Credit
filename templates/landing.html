@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CertVerify – Income & Credit Verification</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="landing-body">
+
+    <!-- Particle Background -->
+    <div class="particles">
+        <div class="particle p1"></div>
+        <div class="particle p2"></div>
+        <div class="particle p3"></div>
+        <div class="particle p4"></div>
+        <div class="particle p5"></div>
+        <div class="particle p6"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="l-nav">
+        <div class="l-brand">
+            <div class="brand-shield">🛡️</div>
+            <span>Cert<span class="accent">Verify</span></span>
+        </div>
+        <div class="l-nav-links">
+            <a href="#features">Features</a>
+            <a href="#how">How It Works</a>
+        </div>
+        <div class="l-nav-actions">
+            <a href="{{ url_for('auth.login') }}" class="l-btn-ghost">Login</a>
+            <a href="{{ url_for('auth.signup') }}" class="l-btn-cta">Get Started <span>→</span></a>
+            <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+                <span class="toggle-icon" id="toggle-icon">🌙</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="l-hero">
+        <div class="l-hero-left">
+            <div class="hero-pill">
+                <span class="pill-dot"></span>
+                AI-Powered Document Verification
+            </div>
+            <h1 class="hero-title">
+                Verify Your<br>
+                <span class="hero-gradient">Income & Credit</span><br>
+                Certificates
+            </h1>
+            <p class="hero-desc">
+                Upload documents, compare them instantly, and detect fraud with our intelligent verification engine. Fast, secure, and reliable.
+            </p>
+            <div class="hero-actions">
+                <a href="{{ url_for('auth.signup') }}" class="l-btn-cta large">Start Verification →</a>
+                <a href="{{ url_for('auth.login') }}" class="l-btn-ghost large">Login</a>
+            </div>
+            <div class="hero-trust">
+                <div class="trust-item"><span class="trust-icon">✅</span> 99.8% Accuracy</div>
+                <div class="trust-sep">|</div>
+                <div class="trust-item"><span class="trust-icon">⚡</span> Instant Results</div>
+                <div class="trust-sep">|</div>
+                <div class="trust-item"><span class="trust-icon">🔒</span> 100% Secure</div>
+            </div>
+        </div>
+
+        <div class="l-hero-right">
+            <!-- Main verification card -->
+            <div class="verify-card">
+                <div class="vc-header">
+                    <div class="vc-dots"><span></span><span></span><span></span></div>
+                    <span class="vc-title">Live Verification</span>
+                    <span class="vc-live"><span class="live-dot"></span>Live</span>
+                </div>
+                <div class="vc-body">
+                    <div class="vc-doc-row">
+                        <div class="vc-doc income-doc">
+                            <div class="vc-doc-icon">📄</div>
+                            <div class="vc-doc-info">
+                                <div class="vc-doc-label">Income Certificate</div>
+                                <div class="vc-doc-val">₹ 5,00,000 / yr</div>
+                            </div>
+                            <div class="vc-tick">✓</div>
+                        </div>
+                        <div class="vc-vs">
+                            <div class="vc-vs-line"></div>
+                            <div class="vc-vs-badge">VS</div>
+                            <div class="vc-vs-line"></div>
+                        </div>
+                        <div class="vc-doc credit-doc">
+                            <div class="vc-doc-icon">📊</div>
+                            <div class="vc-doc-info">
+                                <div class="vc-doc-label">Credit Score</div>
+                                <div class="vc-doc-val">750 / 900</div>
+                            </div>
+                            <div class="vc-tick">✓</div>
+                        </div>
+                    </div>
+                    <div class="vc-progress">
+                        <div class="vc-progress-bar">
+                            <div class="vc-progress-fill"></div>
+                        </div>
+                        <span>Analyzing documents...</span>
+                    </div>
+                    <div class="vc-result">
+                        <span class="vc-result-icon">✅</span>
+                        <span class="vc-result-text">Documents Verified Successfully</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating badges -->
+            <div class="float-badge fb1">
+                <span>🏦</span>
+                <div>
+                    <div class="fb-label">Bank Balance</div>
+                    <div class="fb-status verified">Verified</div>
+                </div>
+            </div>
+            <div class="float-badge fb2">
+                <span>🚨</span>
+                <div>
+                    <div class="fb-label">Fraud Check</div>
+                    <div class="fb-status safe">Passed</div>
+                </div>
+            </div>
+            <div class="float-badge fb3">
+                <span>📈</span>
+                <div>
+                    <div class="fb-label">Profit Doc</div>
+                    <div class="fb-status verified">Matched</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stats-bar-item">
+            <strong>10,000+</strong>
+            <span>Verifications Done</span>
+        </div>
+        <div class="stats-bar-sep"></div>
+        <div class="stats-bar-item">
+            <strong>99.8%</strong>
+            <span>Accuracy Rate</span>
+        </div>
+        <div class="stats-bar-sep"></div>
+        <div class="stats-bar-item">
+            <strong>&lt; 2s</strong>
+            <span>Average Time</span>
+        </div>
+        <div class="stats-bar-sep"></div>
+        <div class="stats-bar-item">
+            <strong>500+</strong>
+            <span>Fraud Cases Caught</span>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <section class="l-how" id="how">
+        <div class="l-section-tag">HOW IT WORKS</div>
+        <h2 class="l-section-title">Simple 4-Step Process</h2>
+        <p class="l-section-sub">Get your certificates verified in under 2 minutes</p>
+        <div class="how-steps">
+            <div class="how-step">
+                <div class="how-step-num">01</div>
+                <div class="how-step-icon">📝</div>
+                <h3>Create Account</h3>
+                <p>Sign up for free and access the verification dashboard instantly.</p>
+            </div>
+            <div class="how-arrow">→</div>
+            <div class="how-step">
+                <div class="how-step-num">02</div>
+                <div class="how-step-icon">📤</div>
+                <h3>Upload Documents</h3>
+                <p>Upload income certificate, credit score, passbook & profit documents.</p>
+            </div>
+            <div class="how-arrow">→</div>
+            <div class="how-step">
+                <div class="how-step-num">03</div>
+                <div class="how-step-icon">🔍</div>
+                <h3>Smart Analysis</h3>
+                <p>Our engine compares all documents and runs fraud detection checks.</p>
+            </div>
+            <div class="how-arrow">→</div>
+            <div class="how-step">
+                <div class="how-step-num">04</div>
+                <div class="how-step-icon">✅</div>
+                <h3>Get Result</h3>
+                <p>Receive instant verified or flagged status with a detailed report.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="l-features" id="features">
+        <div class="l-section-tag">FEATURES</div>
+        <h2 class="l-section-title">Everything You Need</h2>
+        <div class="features-grid">
+            <div class="feat-card">
+                <div class="feat-icon" style="background:linear-gradient(135deg,#667eea,#764ba2)">📄</div>
+                <h3>Document Upload</h3>
+                <p>Upload PDF, JPG, or PNG certificates securely with instant confirmation.</p>
+            </div>
+            <div class="feat-card feat-highlight">
+                <div class="feat-badge">Most Used</div>
+                <div class="feat-icon" style="background:linear-gradient(135deg,#f093fb,#f5576c)">🔍</div>
+                <h3>Smart Comparison</h3>
+                <p>AI-powered engine cross-checks income vs credit score for consistency.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">🏦</div>
+                <h3>Bank Proof</h3>
+                <p>Upload passbook photos to verify bank balance matches declared income.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">🚨</div>
+                <h3>Fraud Detection</h3>
+                <p>Automatically flags suspicious mismatches and reports to admin panel.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon" style="background:linear-gradient(135deg,#fa709a,#fee140)">📊</div>
+                <h3>Admin Dashboard</h3>
+                <p>Real-time admin panel showing fraud cases, verified users, and stats.</p>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb)">⚡</div>
+                <h3>Instant Results</h3>
+                <p>Get verified or flagged status with full breakdown in under 2 seconds.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="l-cta">
+        <div class="l-cta-glow"></div>
+        <h2>Ready to Verify Your Certificates?</h2>
+        <p>Join thousands of users who trust CertVerify for secure document verification.</p>
+        <a href="{{ url_for('auth.signup') }}" class="l-btn-cta large">Create Free Account →</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="l-footer">
+        <div class="l-footer-brand">🛡️ Cert<span class="accent">Verify</span></div>
+        <p>© 2025 CertVerify. All rights reserved. Secure & Trusted.</p>
+    </footer>
+
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.getElementById('html-root').setAttribute('data-theme', savedTheme);
+        const icon = document.getElementById('toggle-icon');
+        if (icon) icon.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+        function toggleTheme() {
+            const root = document.getElementById('html-root');
+            const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            document.getElementById('toggle-icon').textContent = next === 'dark' ? '☀️' : '🌙';
+        }
+    </script>
+</body>
+</html>
